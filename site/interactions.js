@@ -118,7 +118,7 @@
   }
 
   function enhanceImages() {
-    const images = appRoot.querySelectorAll('.card > img, .pi > img, .profile figure img');
+    const images = appRoot.querySelectorAll('.card > img, .pi > img, .profile figure img, .gallery-slide > img');
     if (!images.length || !('HTMLDialogElement' in window)) return;
     const dialog = document.createElement('dialog');
     dialog.className = 'image-viewer'; dialog.setAttribute('aria-label', '图片放大查看');
@@ -159,6 +159,25 @@
       sections = Array.from(appRoot.querySelectorAll('.section')); enhanceTeam();
     }
     enhanceImages();
+    const gallery = appRoot.querySelector('.team-gallery');
+    if (gallery) {
+      const slides = Array.from(gallery.children), prev = appRoot.querySelector('.gallery-prev'), next = appRoot.querySelector('.gallery-next');
+      let current = 0;
+      const update = () => {
+        const left = gallery.getBoundingClientRect().left;
+        current = slides.reduce((best, slide, i) => Math.abs(slide.getBoundingClientRect().left-left) < Math.abs(slides[best].getBoundingClientRect().left-left) ? i : best, 0);
+        appRoot.querySelector('.gallery-status').textContent = `${current+1} / ${slides.length}`;
+        prev.disabled = current === 0; next.disabled = current === slides.length-1;
+      };
+      const move = delta => gallery.scrollTo({left: slides[Math.max(0,Math.min(slides.length-1,current+delta))].offsetLeft-gallery.firstElementChild.offsetLeft, behavior:behavior()});
+      prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
+      gallery.addEventListener('scroll', update, {passive:true}); update();
+    }
+    appRoot.querySelectorAll('.pi-biography p').forEach(p => {
+      if (/^(教育经历|研究方向与项目|学术成果与服务|教学与育人|荣誉奖励)$/.test(p.textContent.trim())) {
+        const heading=document.createElement('h4'); heading.textContent=p.textContent; p.replaceWith(heading);
+      }
+    });
     const reveals = appRoot.querySelectorAll('.section > .eyebrow, .section > h2, .section-head, .pi, .keywords, .cards, .profile-head, .profile figure');
     if ('IntersectionObserver' in window && !reducedMotion.matches) {
       const observer = new IntersectionObserver(entries => entries.forEach(entry => {
