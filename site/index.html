@@ -1,1 +1,37 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DANNI LAB · 上海交通大学</title><link rel="stylesheet" href="style.css"><script src="vendor/supabase.js" defer></script><script src="config.js" defer></script><script src="cloud.js" defer></script><script src="app.js" defer></script></head><body><header><nav><a class="brand" href="./">DANNI <span>LAB</span></a><div class="navlinks"><a href="./#about">关于</a><a href="./#news">动态</a><a href="./#projects">科研</a><a href="./#publications">论文</a><a href="./#team">成员</a><a href="./#contact">联系</a></div><a class="portal" href="?view=manage">成员入口 ↗</a></nav></header><main id="app"><p class="loading">正在加载实验室主页…</p></main><div id="toast" role="status" aria-live="polite"></div><footer><img src="img/sjtu-design-logo.png" alt="上海交通大学设计学院"><p>DANNI LAB · Shanghai Jiao Tong University</p><small>Design · AI · Novelty · Network · Interaction</small></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="DANNI LAB · 上海交通大学设计学院。Design · AI · Novelty · Network · Interaction。">
+  <meta name="theme-color" content="#6d28d9">
+  <title>DANNI LAB · 上海交通大学</title>
+  <script>try{const t=localStorage.getItem('dannilab-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interactions.css?v=20261205">
+  <script src="vendor/supabase.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="cloud.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="interactions.js?v=20261205" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到正文</a>
+  <header>
+    <nav aria-label="主导航">
+      <a class="brand" href="./">DANNI <span>LAB</span></a>
+      <div class="navlinks" id="main-navigation">
+        <a href="./#about">关于</a><a href="./#pi">导师</a><a href="./#news">动态</a><a href="./#projects">科研</a><a href="./#publications">论文</a><a href="./#team">成员</a><a href="./#contact">联系</a>
+      </div>
+      <a class="portal" href="?view=manage">成员入口 ↗</a>
+      <button class="theme-toggle icon-button" type="button" aria-label="切换深浅色" title="切换深浅色"><span aria-hidden="true">◐</span></button>
+      <button class="menu-toggle icon-button" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="展开导航"><span aria-hidden="true">☰</span></button>
+    </nav>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+  <main id="app" tabindex="-1"><p class="loading">正在加载实验室主页…</p></main>
+  <button class="back-top icon-button" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer><img src="img/sjtu-design-logo.png" alt="上海交通大学设计学院"><p>DANNI LAB · Shanghai Jiao Tong University</p><small>Design · AI · Novelty · Network · Interaction</small></footer>
+</body>
+</html>
