@@ -163,15 +163,22 @@
     if (gallery) {
       const slides = Array.from(gallery.children), prev = appRoot.querySelector('.gallery-prev'), next = appRoot.querySelector('.gallery-next');
       let current = 0;
+      const dots=document.createElement('div'); dots.className='gallery-dots';dots.setAttribute('role','group');dots.setAttribute('aria-label','选择团队照片');
+      gallery.setAttribute('tabindex','0');gallery.setAttribute('aria-roledescription','轮播相册');
+      const jump = index => {current=Math.max(0,Math.min(slides.length-1,index));gallery.scrollTo({left:slides[current].offsetLeft-slides[0].offsetLeft,behavior:behavior()})};
+      slides.forEach((slide,i)=>{slide.setAttribute('role','group');slide.setAttribute('aria-label',`第 ${i+1} 张，共 ${slides.length} 张`);const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',`查看第 ${i+1} 张团队照片`);dot.addEventListener('click',()=>jump(i));dots.append(dot)});
+      appRoot.querySelector('.gallery-controls').prepend(dots);
       const update = () => {
         const left = gallery.getBoundingClientRect().left;
         current = slides.reduce((best, slide, i) => Math.abs(slide.getBoundingClientRect().left-left) < Math.abs(slides[best].getBoundingClientRect().left-left) ? i : best, 0);
         appRoot.querySelector('.gallery-status').textContent = `${current+1} / ${slides.length}`;
         prev.disabled = current === 0; next.disabled = current === slides.length-1;
+        Array.from(dots.children).forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===current)));
       };
-      const move = delta => gallery.scrollTo({left: slides[Math.max(0,Math.min(slides.length-1,current+delta))].offsetLeft-gallery.firstElementChild.offsetLeft, behavior:behavior()});
+      const move = delta => jump(current+delta);
       prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
       gallery.addEventListener('scroll', update, {passive:true}); update();
+      gallery.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
     }
     appRoot.querySelectorAll('.pi-biography p').forEach(p => {
       if (/^(教育经历|研究方向与项目|学术成果与服务|教学与育人|荣誉奖励)$/.test(p.textContent.trim())) {
