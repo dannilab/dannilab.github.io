@@ -5,6 +5,7 @@ function normalizeCoverCrop(value={}) {
 }
 function coverCropStyle(value){const c=normalizeCoverCrop(value);return `--crop-x:${c.x}%;--crop-y:${c.y}%;--crop-zoom:${c.zoom}`}
 function newsCover(item){
+ if(item.textOnly)return '';
  if(!item.img)return '<div class="news-text-cover" role="img" aria-label="研究资助"><span>RESEARCH SUPPORT</span><strong>研究资助</strong><span>DANNI LAB</span></div>';
  return img(item.img,item.title,'news-cover').replace(' loading=',` style="${coverCropStyle(item.coverCrop)}" loading=`);
 }
