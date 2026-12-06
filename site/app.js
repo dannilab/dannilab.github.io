@@ -28,7 +28,7 @@ function renderGalleryEditor(parent,draft){
  draft.gallery??=[];
  const root=document.createElement('section');root.className='gallery-editor';parent.append(root);
  function render(){
-  root.innerHTML='<h3>团队展示相册</h3><p class="hint">团队照片完整显示于 16∶9 展示框，支持左右滑动、箭头及圆点切换。可上传、排序、删除；保存后生效。</p>';
+  root.innerHTML='<h3>团队展示相册</h3><p class="hint">团队照片铺满 16∶9 展示框，点击放大可查看完整照片，支持左右滑动、箭头及圆点切换。可上传、排序、删除；保存后生效。</p>';
   const date=document.createElement('input');date.value=draft.galleryDate||'2026年11月';date.setAttribute('aria-label','团队照片拍摄时间');date.oninput=()=>{draft.galleryDate=date.value;dirty=true};root.append(date);
   draft.gallery.forEach((photo,i)=>{const row=document.createElement('div');row.className='block';const actions=document.createElement('div');actions.className='actions';actions.append(button('上移',()=>{if(i){[draft.gallery[i-1],draft.gallery[i]]=[photo,draft.gallery[i-1]];dirty=true;render()}},'secondary'),button('下移',()=>{if(i<draft.gallery.length-1){[draft.gallery[i+1],draft.gallery[i]]=[photo,draft.gallery[i+1]];dirty=true;render()}},'secondary'),button('删除照片',()=>{if(confirm('从相册中移除此照片？保存后生效。')){draft.gallery.splice(i,1);dirty=true;render()}},'danger'));row.append(actions);imageField(row,'团队照片 '+(i+1),photo.src,v=>photo.src=v);const caption=document.createElement('input');caption.value=photo.caption||'';caption.placeholder='照片说明';caption.setAttribute('aria-label','团队照片说明 '+(i+1));caption.oninput=()=>{photo.caption=caption.value;dirty=true};row.append(caption);root.append(row)});
   root.append(button('＋ 添加团队照片',()=>{if(draft.gallery.length>=8){toast('团队相册最多八张照片，请替换已有照片');return}draft.gallery.push({src:'',caption:''});dirty=true;render()},'secondary'));
