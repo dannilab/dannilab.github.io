@@ -28,10 +28,10 @@ function renderGalleryEditor(parent,draft){
  draft.gallery??=[];
  const root=document.createElement('section');root.className='gallery-editor';parent.append(root);
  function render(){
-  root.innerHTML='<h3>团队展示相册</h3><p class="hint">五张横版 16∶9 照片，支持左右滑动、箭头及圆点切换。可上传、排序、删除；保存后生效。</p>';
+  root.innerHTML='<h3>团队展示相册</h3><p class="hint">六张横版 16∶9 照片，支持左右滑动、箭头及圆点切换。可上传、排序、删除；保存后生效。</p>';
   const date=document.createElement('input');date.value=draft.galleryDate||'2026年11月';date.setAttribute('aria-label','团队照片拍摄时间');date.oninput=()=>{draft.galleryDate=date.value;dirty=true};root.append(date);
   draft.gallery.forEach((photo,i)=>{const row=document.createElement('div');row.className='block';const actions=document.createElement('div');actions.className='actions';actions.append(button('上移',()=>{if(i){[draft.gallery[i-1],draft.gallery[i]]=[photo,draft.gallery[i-1]];dirty=true;render()}},'secondary'),button('下移',()=>{if(i<draft.gallery.length-1){[draft.gallery[i+1],draft.gallery[i]]=[photo,draft.gallery[i+1]];dirty=true;render()}},'secondary'),button('删除照片',()=>{if(confirm('从相册中移除此照片？保存后生效。')){draft.gallery.splice(i,1);dirty=true;render()}},'danger'));row.append(actions);imageField(row,'团队照片 '+(i+1),photo.src,v=>photo.src=v);const caption=document.createElement('input');caption.value=photo.caption||'';caption.placeholder='照片说明';caption.setAttribute('aria-label','团队照片说明 '+(i+1));caption.oninput=()=>{photo.caption=caption.value;dirty=true};row.append(caption);root.append(row)});
-  root.append(button('＋ 添加团队照片',()=>{if(draft.gallery.length>=5){toast('团队相册设置为五张照片，请替换已有照片');return}draft.gallery.push({src:'',caption:''});dirty=true;render()},'secondary'));
+  root.append(button('＋ 添加团队照片',()=>{if(draft.gallery.length>=6){toast('团队相册最多六张照片，请替换已有照片');return}draft.gallery.push({src:'',caption:''});dirty=true;render()},'secondary'));
  }render();
 }
 
@@ -63,3 +63,4 @@ async function usersPanel(){return cloudUsersPanel()}
 function passwordPanel(){const p=document.querySelector('#panel');p.innerHTML='<h2>修改密码</h2><form><label>原密码<input type="password" name="old" required autocomplete="current-password"></label><label>新密码（至少 12 位）<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label>确认新密码<input type="password" name="confirm" required autocomplete="new-password"></label><p class="error" role="alert"></p><button>保存新密码</button></form>';p.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=Object.fromEntries(new FormData(f)),save=f.querySelector('button');if(b.password!==b.confirm){f.querySelector('.error').textContent='两次新密码不一致';return}save.disabled=true;try{await api('password','POST',b);me=null;dirty=false;toast('密码已修改，请重新登录');login()}catch(e){f.querySelector('.error').textContent=e.message}finally{save.disabled=false}}}
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 (async()=>{try{await refresh();const q=new URLSearchParams(location.search);if(q.get('view')==='manage')dashboard();else if(q.has('member'))profile();else home()}catch(e){app.innerHTML='<p class="empty">'+esc(e.message)+'</p>'}})();
+
