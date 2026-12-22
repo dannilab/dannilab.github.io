@@ -38,6 +38,9 @@ nav{gap:18px;position:relative;max-width:1240px}
 .card,.member,.login,.panel{background:var(--surface)}
 .card,.member{transition:transform .25s,box-shadow .25s,border-color .25s}
 .member{min-width:0}.member>div{min-width:0;overflow-wrap:anywhere}
+#team .members{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+#team .member .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#team .member .muted:empty::before{content:"-"}
 .member:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow)}
 .card-body a{display:inline-flex;gap:8px;border-bottom:1px solid transparent;transition:border-color .2s}
 .card-body a:hover{border-color:var(--brand)}
